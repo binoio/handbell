@@ -6,11 +6,6 @@ the code, ran the tests, drove a headless Chrome to check the game end to end, b
 GitHub. This document covers how the project grew, how the game learns each bell's sound, and the commands that
 automated the pipeline.
 
-> **A note on "training".** No neural network is trained, and the game doesn't listen for voices. During Setup, the
-> game records a few strikes of each physical bell and builds a spectral fingerprint for it. While you play, it
-> compares every strike against those fingerprints. This is closer to few-shot enrolment than to model training. It
-> takes seconds, runs entirely in the browser, and nothing leaves the device.
-
 ## 1. How the project evolved
 
 ```mermaid
