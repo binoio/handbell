@@ -80,16 +80,13 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
   transform:rotate(-4deg) scale(calc(1 + var(--beat)*.07));will-change:transform,filter}
 @keyframes shimmer{from{background-position:130% 0,0 0}to{background-position:-30% 0,0 0}}
 .logo span{font-size:1.25em}
-.tagline{font-size:clamp(16px,2vw,22px);color:#ffe7fb;letter-spacing:.2em;text-transform:uppercase;margin:18px 0 26px;
-  text-shadow:0 0 calc(10px + var(--beat)*18px) #ff4fd8,0 0 calc(var(--level)*14px) #3df5ff;opacity:calc(.8 + var(--level)*.2);transform:scale(calc(1 + var(--beat)*.04))}
-.splash.live .btn.start{animation:none;transform:scale(calc(1 + var(--beat)*.08));box-shadow:0 0 calc(24px + var(--beat)*30px) #ff4fd8cc}
+.tagline{font-size:clamp(16px,2vw,22px);color:#ffe7fb;letter-spacing:.2em;text-transform:uppercase;margin:18px 0 26px;text-shadow:0 0 12px #ff4fd8}
 .btn.start{font-size:24px;padding:14px 34px;border-radius:999px;background:linear-gradient(90deg,#ff4fd8,#ffd166);color:#1a0016;border:0;text-transform:uppercase;letter-spacing:.08em;
-  box-shadow:0 0 30px #ff4fd8aa;margin-bottom:16px;animation:pulse 1.2s ease-in-out infinite alternate}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+  box-shadow:0 0 30px #ff4fd8aa;margin-bottom:16px}
 .hint{color:#ffffffaa;font-size:13px;margin-top:14px}
 .mute{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff10;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .mute:hover{border-color:#3df5ffaa;box-shadow:0 0 12px #3df5ff44}
-@media(prefers-reduced-motion:reduce){.btn.start,.logo{animation:none}.logo,.tagline,.splash.live .btn.start{transform:none}.logo{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}.logo{transform:rotate(-4deg)}}
 
 /* ---------- setup ---------- */
 .step{margin-bottom:14px}
