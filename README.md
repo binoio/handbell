@@ -89,3 +89,5 @@ location /handbell/ {
 
 The page must be served over HTTPS for the microphone to work. The container sends
 `Permissions-Policy: microphone=(self)`; make sure the proxy doesn't replace it with a stricter policy.
+
+How the game was built, how it learns each bell, and the automation pipeline: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
