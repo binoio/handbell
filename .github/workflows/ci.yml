@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Build container (runs the tests again inside)
+        run: docker build -t handbellhero:ci .
+      - name: Smoke test
+        run: |
+          docker run -d --name hh -p 8080:80 handbellhero:ci
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/healthz && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8080/ | grep -q 'Handbell'
+          curl -fsS -o /dev/null http://127.0.0.1:8080/src/main.js
+          curl -fsSI http://127.0.0.1:8080/ | grep -qi 'permissions-policy: microphone=(self)'

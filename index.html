@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handbell Hero</title>
+<meta name="description" content="Ring real handbells along with Christmas songs. The microphone checks every note — solo, co-op or head-to-head.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
+<link rel="stylesheet" href="src/styles.css">
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+
+<!-- ============ SPLASH ============ -->
+<div id="splash" class="splash" hidden>
+  <div class="splash-copy">
+    <h1 class="logo">Handbell<br><span>Hero</span></h1>
+    <p class="tagline">Ring it like you mean it.</p>
+    <button class="btn start" id="pressStart">▶ Start</button>
+    <div class="row center">
+      <button class="btn ghost small" id="splashMic">Mic test</button>
+      <button class="btn ghost small" id="musicBtn" aria-pressed="true">🔊 Music</button>
+    </div>
+    <p class="hint" id="soundHint">Click anywhere to turn on the sound</p>
+  </div>
+</div>
+
+<header>
+  <button class="brand" id="brand" title="Title screen">🔔 Handbell <b>Hero</b></button>
+  <nav>
+    <button data-go="setup">Setup</button>
+    <button data-go="play">Play</button>
+  </nav>
+  <div class="spacer"></div>
+  <span id="micPill" class="pill"><span class="dot"></span><span id="micText">Mic off</span></span>
+  <button class="gear" data-go="mic" title="Settings &amp; mic test" aria-label="Settings and mic test">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.3.4.5.4h4c.2 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+  </button>
+</header>
+
+<main>
+<!-- ============ SETUP ============ -->
+<section id="sec-setup">
+  <h2>Set up</h2>
+
+  <div class="card step" id="step1">
+    <div class="row step-head"><span class="stepn">1</span><h3>Microphone</h3><div class="spacer"></div><span class="note" id="s1Status"></span>
+      <button class="btn small when-collapsed" id="s1Again">Re-measure room</button></div>
+    <p class="note">Turn the mic on, then stay quiet for two seconds while it measures the room.</p>
+    <div class="row">
+      <canvas class="viz" id="setupMeter" data-h="28" style="flex:1;min-width:200px"></canvas>
+      <button class="btn primary" id="s1Btn">Enable microphone</button>
+    </div>
+  </div>
+
+  <div class="card step" id="step2">
+    <div class="row step-head"><span class="stepn">2</span><h3>Players &amp; bells</h3><span class="note lock-hint">Turn on the microphone first</span><div class="spacer"></div>
+      <div class="stepper head-ctl" aria-label="Number of players">
+        <button class="btn small" id="pMinus" aria-label="Fewer players">−</button>
+        <span id="pCount">1</span>
+        <button class="btn small" id="pPlus" aria-label="More players">+</button>
+      </div>
+    </div>
+    <div id="styleBox" class="row" style="margin-bottom:10px">
+      <span class="note">Game:</span>
+      <div class="seg" id="styleSeg"><button data-s="coop">Co-op</button><button data-s="pvp">Versus</button></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <span class="note">Deal the bells:</span>
+      <div class="seg" id="layoutSeg"><button data-l="split">Neighbours</button><button data-l="alternate">Alternating</button></div>
+    </div>
+    <div class="assign-wrap"><table class="assign" id="assign"></table></div>
+    <p class="note warn" id="assignErr"></p>
+    <div class="row">
+      <span class="note">Bells nobody holds:</span>
+      <div class="seg" id="othersSeg"><button data-o="computer">Computer rings them</button><button data-o="people">Silent (skip)</button></div>
+    </div>
+  </div>
+
+  <div class="card step" id="step3">
+    <div class="row step-head"><span class="stepn">3</span><h3>Sample the bells</h3><span class="note lock-hint">Turn on the microphone first</span><div class="spacer"></div>
+      <span class="head-ctl row"><button class="btn primary" id="calStart">Start sampling</button><button class="btn" id="calClear">Clear samples</button></span></div>
+    <div class="prompt" id="calPrompt"></div>
+    <p class="note" id="calNote">Ring each bell firmly 3 times when it lights up, letting it ring out in between. Click a bell to resample just that one.</p>
+    <div class="bells" id="calBells"></div>
+  </div>
+
+  <div class="row">
+    <button class="btn primary" id="setupDone">Done — let's rock ▶</button>
+    <span class="note" id="setupDoneNote"></span>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section id="sec-play">
+  <div id="lobby">
+    <h2>Pick a song</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Songs</h3>
+        <div class="songs" id="songList"></div>
+      </div>
+      <div class="card">
+        <h3>Band <span class="tag" id="bandStyle"></span></h3>
+        <div id="bandList" class="band"></div>
+        <a href="#" id="editBand" class="link">Change players, bells or game</a>
+        <h3 class="mt">Missed bells</h3>
+        <label class="toggle"><input type="checkbox" id="waitToggle"> Wait for each bell (practice mode)</label>
+        <p class="note" id="modeNote"></p>
+        <label class="ctl">Tempo <output id="tempoOut"></output><input id="tempo" type="range" min="40" max="140" step="5"></label>
+        <p class="note" id="detNote"></p>
+        <div class="row mt">
+          <button class="btn primary" id="startBtn">▶ Start</button>
+          <button class="btn" id="listenBtn">♪ Hear it</button>
+        </div>
+        <p class="note mt">No bells handy? Press <kbd>1</kbd>–<kbd>8</kbd> or tap a lane to test.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="stage" hidden>
+    <div class="hud">
+      <div id="board" class="board"></div>
+      <div class="spacer"></div>
+      <span class="heard" id="hHeard">Listening…</span>
+      <button class="btn small" id="pauseBtn">Pause</button>
+      <button class="btn small" id="stopBtn">Quit</button>
+    </div>
+    <div class="prog"><i id="hProg"></i></div>
+    <div class="strip" id="strip"></div>
+    <div class="stage-wrap">
+      <canvas id="game"></canvas>
+      <div class="overlay" id="results" hidden>
+        <div class="result card">
+          <div class="stars" id="rStars"></div>
+          <h2 id="rTitle"></h2>
+          <p class="lead" id="rDetail"></p>
+          <table class="standings" id="rTable"></table>
+          <div class="row center mt">
+            <button class="btn primary" id="againBtn">Play again</button>
+            <button class="btn" id="backBtn">Choose song</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MIC TEST ============ -->
+<section id="sec-mic">
+  <h2>Mic test</h2>
+  <p class="lead">Check the microphone can hear your bells. Measure the room noise first, then ring bells one at a time and watch what gets detected.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Input level</h3>
+      <canvas class="viz" id="meter" data-h="44"></canvas>
+      <p class="note">The bar must cross the yellow threshold line when you ring a bell, but stay below it when the room is quiet.</p>
+      <h3 class="mt">Spectrum</h3>
+      <canvas class="viz" id="spec" data-h="170"></canvas>
+      <div class="row mt">
+        <button class="btn primary" id="micBtn">Enable microphone</button>
+        <button class="btn" id="noiseBtn">Measure room noise</button>
+        <span class="note" id="noiseNote"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Last bell heard</h3>
+      <div class="bigheard" id="bigHeard"><span class="note">Ring any bell…</span></div>
+      <div class="log" id="micLog"></div>
+      <h3 class="mt">Detection settings</h3>
+      <div class="grid" style="gap:12px">
+        <label class="ctl">Sensitivity threshold (× room noise) <output id="sensOut"></output><input id="sens" type="range" min="1.5" max="12" step="0.5"></label>
+        <label class="ctl">Attack required (loudness jump) <output id="riseOut"></output><input id="rise" type="range" min="1.1" max="3" step="0.1"></label>
+        <label class="ctl">Sampled-bell match strictness <output id="matchOut"></output><input id="match" type="range" min="0.3" max="0.95" step="0.05"></label>
+        <label class="ctl">Latency compensation (timing when the song keeps going) <output id="latOut"></output><input id="lat" type="range" min="0" max="400" step="10"></label>
+      </div>
+      <div class="row mt"><button class="btn small" id="resetSet">Reset to defaults</button></div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>
