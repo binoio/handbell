@@ -37,8 +37,8 @@ function drawSpec() {
 
 function onMicStrike(ev) {
   const who = ev.bells.length === 1 && S.players.length > 1 ? ownerOf(S.players, ev.bells[0]) : null;
-  $('#bigHeard').innerHTML = (ev.bells.length ? ev.bells.map((k) => bbHTML(k)).join('') : '<span class="bb" style="background:#3a4260;color:#aab">?</span>') +
-    `<div><div style="font-size:20px">${describe(ev)}</div><div class="note">${who ? chip(who) + ' · ' : ''}${
+  $('#bigHeard').innerHTML = (ev.bells.length ? ev.bells.map((k) => bbHTML(k)).join('') : '<span class="bb unknown">?</span>') +
+    `<div><div class="big">${describe(ev)}</div><div class="note">${who ? chip(who) + ' · ' : ''}${
       ev.mode === 'pc' ? 'Note-name detection (not every bell is sampled)' : ev.mode === 'cal' ? 'Matched against your samples' : ''}</div></div>`;
   log.unshift(`${new Date().toLocaleTimeString()} — ${describe(ev)} · level ${Math.round(dbfs(ev.rms || 0))} dB`);
   log.length = Math.min(log.length, 12);

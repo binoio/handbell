@@ -4,7 +4,7 @@ import { featurize, dot, averageTemplate } from '../detect.js';
 import { A, startMic, onStrike } from '../audio.js';
 import { S, CAL, saveSettings, saveCal, clearCal, hasSample } from '../store.js';
 import { MAX_PLAYERS, makePlayers, assignBell, ownerOf, assignedBells, validatePlayers } from '../players.js';
-import { $, $$, esc, bbHTML, chip, drawMeter, measureNoise } from './common.js';
+import { $, $$, esc, bbHTML, chip, drawMeter, measureNoise, bellCls, plCls } from './common.js';
 
 const NEED = 3; // strikes per bell
 const cal = { active: false, queue: [], pos: 0, samples: [], freqs: [], rejects: 0 };
@@ -49,15 +49,15 @@ function renderPlayers() {
   $$('#styleSeg button').forEach((b) => b.classList.toggle('on', b.dataset.s === S.style));
   const head = `<tr><th></th>${BELLS.map((b) => `<th class="b">${b.label}</th>`).join('')}</tr>`;
   const rows = ps.map((p) => `<tr>
-      <td class="name"><i style="background:${p.color}"></i><input data-p="${p.id}" value="${esc(p.name)}" maxlength="16" aria-label="Player ${p.id} name"></td>
+      <td class="name ${plCls(p)}"><i></i><input data-p="${p.id}" value="${esc(p.name)}" maxlength="16" aria-label="Player ${p.id} name"></td>
       ${BELLS.map((b) => {
         const on = p.bells.includes(b.n);
-        return `<td><button class="cell ${on ? 'on' : ''}" data-p="${p.id}" data-b="${b.n}" style="--pc:${p.color};${on ? `background:${b.color}` : ''}"
+        return `<td><button class="cell ${plCls(p)} ${bellCls(b.n)} ${on ? 'on' : ''}" data-p="${p.id}" data-b="${b.n}"
           aria-label="${esc(p.name)} rings ${b.label}" aria-pressed="${on}">${on ? b.n : ''}</button></td>`;
       }).join('')}</tr>`).join('');
   const nobody = `<tr class="nobody"><td>Nobody</td>${BELLS.map((b) => {
     const free = !ownerOf(ps, b.n);
-    return `<td><span class="cell ${free ? 'on' : ''}" style="--pc:#556;display:inline-flex;align-items:center;justify-content:center;${free ? `background:${b.color}55` : ''}">${free ? b.n : ''}</span></td>`;
+    return `<td><span class="cell ${bellCls(b.n)} ${free ? 'on' : ''}">${free ? b.n : ''}</span></td>`;
   }).join('')}</tr>`;
   $('#assign').innerHTML = head + rows + nobody;
   $$('#assign button.cell').forEach((c) => (c.onclick = () => {

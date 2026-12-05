@@ -9,7 +9,7 @@ solo, co-op, or head-to-head with up to 8 players around one microphone.
 ```zsh
 ./serve.sh          # dev: http://localhost:8000 (no build step)
 ./docker-run.sh     # container: tests run during the build, serves http://localhost:8080
-npm test            # unit tests (Node 20+; `mise install` sets up the toolchain)
+npm test            # unit tests (Node 24+; `mise install` sets up the toolchain)
 ```
 
 The microphone only works on `https://` or `localhost`.
@@ -86,6 +86,9 @@ location /handbell/ {
     proxy_set_header X-Forwarded-Proto $scheme;
 }
 ```
+
+The container runs nginx as the non-root `nginx` user on port 80 (Docker lets unprivileged processes bind low
+ports inside a container). Base images are pinned by digest and Dependabot proposes updates.
 
 The page must be served over HTTPS for the microphone to work. The container sends
 `Permissions-Policy: microphone=(self)`; make sure the proxy doesn't replace it with a stricter policy.

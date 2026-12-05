@@ -215,7 +215,7 @@ true     true  0.539   0.944
 curl -sI http://localhost:8080/ | grep -i -e permissions-policy -e content-security-policy
 ```
 
-Stage 1 (`node:22-alpine`) runs the tests, so a failing test fails the image build. Stage 2 (`nginx:1.27-alpine`)
+Stage 1 (`node:24-alpine`) runs the tests, so a failing test fails the image build. Stage 2 (`nginx:stable-alpine-slim`, non-root)
 serves the static files. It moves `src/` and `assets/` under `v/<content-hash>/` so those files can be cached
 forever, and only `index.html` is revalidated.
 
@@ -241,5 +241,5 @@ container: health check, the versioned `main.js` and theme MP3 resolve, immutabl
 | Theme never started | `AudioContext.resume()` never resolves without a user gesture | Don't await it. Check the state, and retry on the first click or key press |
 | Music kept playing after Start | Theme start finished after the user had left the splash | Re-check `theme.wanted` after starting |
 | Docker build failed | `node --test test/` unsupported in the container's Node | Use the glob `test/*.test.js` |
-| CSP blocked styles | Inline `style=` attributes | `style-src 'self' 'unsafe-inline'` |
+| CSP blocked styles | Inline `style=` attributes | Colours moved to CSS classes (`bell-N`, `pl-N`), so the CSP keeps `style-src 'self'` |
 | Splash shimmer stuck at maximum | Loudness not normalised to the track | Divide by a slowly decaying running peak |

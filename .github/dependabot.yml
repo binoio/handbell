@@ -1,0 +1,18 @@
+version: 2
+# Weekly, one grouped PR per ecosystem: the pinned base images in the
+# Dockerfile and the SHA-pinned GitHub Actions.
+updates:
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      docker:
+        patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]

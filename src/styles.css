@@ -54,10 +54,17 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .toggle input{width:18px;height:18px;accent-color:var(--accent)}
 .note{font-size:13px;color:var(--muted);line-height:1.5}
 .note.warn{color:#fbbf24}
-.bb{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:800;color:#111;flex:none}
+.bb{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:800;color:#111;flex:none;background:var(--bc,#3a4260)}
+.bb.unknown{color:#aab}
+/* Bell and player colours as classes (no inline styles; test/styles.test.js keeps them in step with bells.js / players.js) */
+.bell-1{--bc:#ef4444}.bell-2{--bc:#fb923c}.bell-3{--bc:#facc15}.bell-4{--bc:#4ade80}.bell-5{--bc:#22d3ee}.bell-6{--bc:#60a5fa}.bell-7{--bc:#e040c8}.bell-8{--bc:#f8fafc}
+.pl-1{--pc:#ff4fd8}.pl-2{--pc:#3df5ff}.pl-3{--pc:#ffe14d}.pl-4{--pc:#7cff6b}.pl-5{--pc:#ff8a3d}.pl-6{--pc:#a78bfa}.pl-7{--pc:#f43f5e}.pl-8{--pc:#e2e8f0}
+.grow{flex:1;min-width:200px}
+.mb{margin-bottom:10px}
+.grid.tight{gap:12px}
 kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:12px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;white-space:nowrap}
-.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;white-space:nowrap;color:var(--pc)}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;background:var(--pc)}
 
 /* ---------- splash ---------- */
 .splash{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px 5vw;
@@ -106,12 +113,13 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
 .assign th.b{text-align:center}
 .assign td.name input{background:#0b071899;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 9px;font:inherit;font-weight:700;width:150px}
 .assign td.name{white-space:nowrap}
-.assign td.name i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
+.assign td.name i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle;background:var(--pc)}
 .cell{width:42px;height:42px;border-radius:50%;border:2px dashed #ffffff22;background:none;cursor:pointer;font:inherit;font-weight:800;color:#111;padding:0}
-.cell.on{border:3px solid var(--pc)}
+.cell.on{border:3px solid var(--pc);background:var(--bc)}
 .cell:hover{border-color:#ffffff66}
 .assign tr.nobody td{color:var(--muted);font-size:13px}
-.assign tr.nobody .cell{cursor:default;opacity:.8}
+.assign tr.nobody .cell{cursor:default;opacity:.8;--pc:#556;display:inline-flex;align-items:center;justify-content:center}
+.assign tr.nobody .cell.on{background:color-mix(in srgb,var(--bc) 33%,transparent)}
 .bells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:560px){.bells{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bellc{border:1px solid #ffffff1a;background:#ffffff08;border-radius:12px;padding:12px;text-align:center}
@@ -167,5 +175,6 @@ canvas#game{width:100%;height:min(62vh,560px);display:block;border-radius:18px;b
 canvas.viz{width:100%;display:block;background:#0b0718;border-radius:12px;border:1px solid var(--line)}
 .bigheard{display:flex;align-items:center;gap:16px;min-height:96px}
 .bigheard .bb{width:84px;height:84px;font-size:30px}
+.bigheard .big{font-size:20px}
 .log{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;display:grid;gap:4px;margin-top:10px;max-height:180px;overflow:auto}
 .log b{color:var(--ink)}

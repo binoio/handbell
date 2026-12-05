@@ -45,7 +45,7 @@
       <button class="btn small when-collapsed" id="s1Again">Re-measure room</button></div>
     <p class="note">Turn the mic on, then stay quiet for two seconds while it measures the room.</p>
     <div class="row">
-      <canvas class="viz" id="setupMeter" data-h="28" style="flex:1;min-width:200px"></canvas>
+      <canvas class="viz grow" id="setupMeter" data-h="28"></canvas>
       <button class="btn primary" id="s1Btn">Enable microphone</button>
     </div>
   </div>
@@ -58,11 +58,11 @@
         <button class="btn small" id="pPlus" aria-label="More players">+</button>
       </div>
     </div>
-    <div id="styleBox" class="row" style="margin-bottom:10px">
+    <div id="styleBox" class="row mb">
       <span class="note">Game:</span>
       <div class="seg" id="styleSeg"><button data-s="coop">Co-op</button><button data-s="pvp">Versus</button></div>
     </div>
-    <div class="row" style="margin-bottom:10px">
+    <div class="row mb">
       <span class="note">Deal the bells:</span>
       <div class="seg" id="layoutSeg"><button data-l="split">Neighbours</button><button data-l="alternate">Alternating</button></div>
     </div>
@@ -165,7 +165,7 @@
       <div class="bigheard" id="bigHeard"><span class="note">Ring any bell…</span></div>
       <div class="log" id="micLog"></div>
       <h3 class="mt">Detection settings</h3>
-      <div class="grid" style="gap:12px">
+      <div class="grid tight">
         <label class="ctl">Sensitivity threshold (× room noise) <output id="sensOut"></output><input id="sens" type="range" min="1.5" max="12" step="0.5"></label>
         <label class="ctl">Attack required (loudness jump) <output id="riseOut"></output><input id="rise" type="range" min="1.1" max="3" step="0.1"></label>
         <label class="ctl">Sampled-bell match strictness <output id="matchOut"></output><input id="match" type="range" min="0.3" max="0.95" step="0.05"></label>

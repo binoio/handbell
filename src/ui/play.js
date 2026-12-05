@@ -5,7 +5,7 @@ import { createGame, step, strike, results, nextHumanNote, PENALTY } from '../en
 import { A, startMic, ensureCtx, onStrike, bellTone, bellFreq, ringOut, hushMaster, fakeStrike } from '../audio.js';
 import { S, saveSettings } from '../store.js';
 import { assignedBells, ownerOf, validatePlayers } from '../players.js';
-import { $, $$, esc, bbHTML, chip, describe, sizeCanvases } from './common.js';
+import { $, $$, esc, bbHTML, chip, describe, sizeCanvases, bellCls, plCls } from './common.js';
 import { renderGame, renderPaused } from './render.js';
 import { sampledReady } from './setup.js';
 
@@ -120,8 +120,8 @@ function onGameStrike(ev) {
   else if (r.kind === 'wrong') flash(r.bell, 'wrong');
 }
 
-const stat = (k, v, s = '', color = '', up = false) =>
-  `<div class="stat ${up ? 'up' : ''}" style="${color ? `--pc:${color}` : ''}"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+const stat = (k, v, s = '', cls = '', up = false) =>
+  `<div class="stat ${cls} ${up ? 'up' : ''}"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
 
 function hud() {
   const nx = nextHumanNote(G);
@@ -129,7 +129,7 @@ function hud() {
   if (G.style === 'pvp') {
     $('#board').innerHTML = G.players.map((p) => {
       const s = G.stats[p.id];
-      return stat(esc(p.name), s.score.toLocaleString(), `🔥${s.streak} · ${hits(s)}/${s.total}`, p.color, nx && nx.owner === p.id);
+      return stat(esc(p.name), s.score.toLocaleString(), `🔥${s.streak} · ${hits(s)}/${s.total}`, plCls(p), nx && nx.owner === p.id);
     }).join('');
   } else {
     const t = G.team, total = G.notes.filter((n) => !n.auto).length;
@@ -141,7 +141,7 @@ function hud() {
     stripKey = key;
     $('#strip').innerHTML = G.notes.slice(G.next, G.next + 16).map((n) => {
       const o = n.owner && G.players.find((p) => p.id === n.owner);
-      return `<span class="bb ${n === nx ? 'cur' : n.auto ? 'oth' : ''}" style="background:${bell(n.bell).color};${multi() && o ? `--pc:${o.color}` : ''}">${n.bell}<small>${bell(n.bell).note}</small></span>`;
+      return `<span class="bb ${bellCls(n.bell)} ${multi() ? plCls(o) : ''} ${n === nx ? 'cur' : n.auto ? 'oth' : ''}">${n.bell}<small>${bell(n.bell).note}</small></span>`;
     }).join('');
   }
 }

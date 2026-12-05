@@ -7,10 +7,15 @@ export const $ = (s) => document.querySelector(s);
 export const $$ = (s) => [...document.querySelectorAll(s)];
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// Colours come from CSS classes, never style attributes (the CSP has no
+// 'unsafe-inline'): bell-N sets --bc to bell N's colour, pl-N sets --pc to seat
+// N's player colour. The numbers are coerced so markup can't be injected.
+export const bellCls = (n) => `bell-${n | 0}`;
+export const plCls = (p) => (p ? `pl-${p.id | 0}` : '');
+
 /** Coloured numbered bell circle. */
-export const bbHTML = (n, cls = '', ring = '') =>
-  `<span class="bb ${cls}" style="background:${bell(n).color}${ring ? `;--pc:${ring}` : ''}">${n}</span>`;
-export const chip = (p) => `<span class="chip" style="color:${p.color}"><i style="background:${p.color}"></i>${esc(p.name)}</span>`;
+export const bbHTML = (n, cls = '') => `<span class="bb ${bellCls(n)} ${cls}">${n | 0}</span>`;
+export const chip = (p) => `<span class="chip ${plCls(p)}"><i></i>${esc(p.name)}</span>`;
 
 /** Match a canvas's backing store to its CSS size (height from data-h, else CSS). */
 export function sizeCanvas(cv) {
