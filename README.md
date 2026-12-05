@@ -57,7 +57,9 @@ src/audio.js          microphone, strike detection, bell synth
 src/store.js          settings + bell samples (localStorage)
 src/theme.js          title music (mp3 or placeholder synth)
 src/ui/*.js           setup, play, mic test, canvas renderer
-Dockerfile, nginx.conf  test stage → nginx static image (mic Permissions-Policy + CSP)
+Dockerfile, nginx.conf  test stage → nginx static image (mic Permissions-Policy + CSP);
+                      src/ and assets/ are served from v/<content-hash>/ (cached forever),
+                      index.html revalidates
 ```
 
 To add a song, append to `SONGS` in `src/songs.js`; the tests check every note is a bell 1–8 with a positive length.
