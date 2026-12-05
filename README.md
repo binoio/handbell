@@ -39,14 +39,14 @@ Row Row Row Your Boat and Hot Cross Buns. All stay within the eight bells (one o
 
 ## Theme music
 
-Drop the track at `assets/theme.mp3`. Until it exists, the title screen plays a synthesized placeholder loop
-(`src/theme.js`).
+The title screen plays `assets/hand_bell_hero_final.mp3` on a loop, and the logo shimmers and pulses to its beat
+(an analyser on the music drives CSS variables). If the file is missing, a synthesized loop in `src/theme.js` plays instead.
 
 ## Layout
 
 ```
 index.html            page shell (all screens)
-assets/               theme.mp3 goes here
+assets/               title music (hand_bell_hero_final.mp3)
 src/main.js           navigation, splash, frame loop
 src/bells.js          bell set + pitch helpers                 ┐
 src/songs.js          song library ([bell, beats] pairs)       │ pure modules,
