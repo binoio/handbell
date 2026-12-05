@@ -5,7 +5,8 @@
 import { bellTone, getCtx, A } from './audio.js';
 import { mtof } from './bells.js';
 
-const MP3 = 'assets/hand_bell_hero_final.mp3';
+// Module-relative, so it follows the build's content-versioned directory (see Dockerfile).
+const MP3 = new URL('../assets/hand_bell_hero_final.mp3', import.meta.url).href;
 const BPM = 132;
 const STEPS = 32; // eighth notes per loop (4 bars)
 // bell melody (bell numbers by step; 0 = rest), bass roots (MIDI) per bar

@@ -20,5 +20,11 @@ jobs:
           docker run -d --name hh -p 8080:80 handbellhero:ci
           for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/healthz && break; sleep 1; done
           curl -fsS http://127.0.0.1:8080/ | grep -q 'Handbell'
-          curl -fsS -o /dev/null http://127.0.0.1:8080/src/main.js
+          # index.html must point at the content-versioned tree, and it must resolve
+          main=$(curl -fsS http://127.0.0.1:8080/ | grep -o 'src="v/[0-9a-f]*/src/main.js"' | cut -d'"' -f2)
+          test -n "$main"
+          curl -fsS -o /dev/null "http://127.0.0.1:8080/$main"
+          curl -fsS -o /dev/null "http://127.0.0.1:8080/${main%src/main.js}assets/hand_bell_hero_final.mp3"
+          curl -fsSI "http://127.0.0.1:8080/$main" | grep -qi 'cache-control: public, max-age=31536000, immutable'
+          ! curl -fsS http://127.0.0.1:8080/ | grep -Eq '(href|src)="(src|assets)/'
           curl -fsSI http://127.0.0.1:8080/ | grep -qi 'permissions-policy: microphone=(self)'
