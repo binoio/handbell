@@ -1,7 +1,7 @@
 # Base images are pinned by digest; Dependabot proposes updates.
 
 # Stage 1: run the unit tests; the image only builds if they pass.
-FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS test
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS test
 WORKDIR /app
 COPY package.json index.html nginx.conf ./
 COPY src ./src
@@ -10,7 +10,7 @@ RUN npm test
 
 # Stage 2: static site on stock nginx, running as the non-root `nginx` user.
 # No build step: the browser loads the ES modules directly.
-FROM nginx:stable-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+FROM nginx:stable-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
 # Apply Alpine security fixes released since the pinned base was built, to
 # every package except nginx itself: Alpine's own nginx package would replace
 # nginx.org's build and its config layout.
